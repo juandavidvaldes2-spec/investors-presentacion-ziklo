@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIKLO Holdings S.E.P.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --card-border: #1e1e2e;
+    --turquesa: #7fd3c2;
+    --turquesa-dim: rgba(127,211,194,0.15);
+    --naranja: #f59e0b;
+    --naranja-dim: rgba(245,158,11,0.15);
+    --rojo: #ef4444;
+    --rojo-dim: rgba(239,68,68,0.12);
+    --verde: #22c55e;
+    --verde-dim: rgba(34,197,94,0.12);
+    --azul: #3b82f6;
+    --azul-dim: rgba(59,130,246,0.12);
+    --morado: #a78bfa;
+    --morado-dim: rgba(167,139,250,0.12);
+    --text: #e4e4e7;
+    --text-dim: #71717a;
+    --text-muted: #52525b;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-y: auto;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  /* Confidential watermark */
+  body::before {
+    content: 'CONFIDENCIAL';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(127,211,194,0.025);
+    letter-spacing: 20px;
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+
+  .page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Logo */
+  .logo-img { height: 48px; object-fit: contain; }
+  .logo-img.lg { height: 72px; }
+  .logo-img.sm { height: 24px; }
+
+  /* Cover */
+  .cover {
+    text-align: center;
+    padding: 100px 0 70px;
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 48px;
+  }
+  .cover .subtitle {
+    font-size: 18px; font-weight: 300; color: var(--text-dim);
+    letter-spacing: 5px; text-transform: uppercase; margin-top: 20px;
+  }
+  .cover h1 { font-size: 48px; font-weight: 300; letter-spacing: -1px; margin-top: 8px; }
+  .cover .period { font-size: 14px; color: var(--text-muted); margin-top: 10px; line-height: 1.6; }
+  .cover .badge {
+    display: inline-block; background: var(--turquesa-dim); color: var(--turquesa);
+    padding: 8px 24px; border-radius: 100px; font-size: 12px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; margin-top: 24px;
+  }
+  .cover .badge-warn {
+    display: inline-block; background: var(--rojo-dim); color: var(--rojo);
+    padding: 6px 20px; border-radius: 100px; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-top: 14px;
+  }
+  .cover .tagline {
+    font-size: 22px; font-weight: 400; color: var(--turquesa); margin-top: 24px;
+    font-style: italic; opacity: 0.85;
+  }
+
+  /* Section */
+  .section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header { margin-bottom: 32px; }
+  .section-header .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--turquesa); margin-bottom: 6px;
+  }
+  .section-header h2 { font-size: 32px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+  .section-header p { color: var(--text-dim); font-size: 14px; margin-top: 8px; max-width: 700px; line-height: 1.6; }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* Cards */
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 24px; }
+  .card-label { font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .card-value { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
+  .card-sub { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+  .card-accent { border-color: rgba(127,211,194,0.3); }
+  .card-accent-naranja { border-color: rgba(245,158,11,0.3); }
+
+  /* KPI row */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px 22px; }
+  .kpi .label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+  .kpi .value { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: -1px; }
+  .kpi .delta { font-size: 12px; font-weight: 600; margin-top: 2px; }
+
+  /* Colors */
+  .c-turquesa { color: var(--turquesa); }
+  .c-naranja { color: var(--naranja); }
+  .c-rojo { color: var(--rojo); }
+  .c-verde { color: var(--verde); }
+  .c-azul { color: var(--azul); }
+  .c-morado { color: var(--morado); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--card-border); }
+  td { padding: 12px 14px; border-bottom: 1px solid rgba(30,30,46,0.5); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Bar chart */
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-label { width: 130px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 30px; background: rgba(127,211,194,0.06); border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, var(--turquesa), rgba(127,211,194,0.6));
+    display: flex; align-items: center; padding-left: 10px;
+    font-size: 12px; font-weight: 700; color: var(--bg); min-width: fit-content;
+  }
+  .bar-fill.naranja { background: linear-gradient(90deg, var(--naranja), rgba(245,158,11,0.6)); }
+  .bar-fill.rojo { background: linear-gradient(90deg, var(--rojo), rgba(239,68,68,0.6)); }
+  .bar-fill.azul { background: linear-gradient(90deg, var(--azul), rgba(59,130,246,0.6)); }
+  .bar-fill.verde { background: linear-gradient(90deg, var(--verde), rgba(34,197,94,0.6)); }
+  .bar-fill.morado { background: linear-gradient(90deg, var(--morado), rgba(167,139,250,0.6)); }
+  .bar-value-outside { font-size: 12px; font-weight: 700; color: var(--text-dim); width: 80px; flex-shrink: 0; }
+
+  /* Highlight & Note */
+  .highlight { border-radius: 12px; padding: 16px 20px; margin-top: 14px; }
+  .highlight .hl-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .highlight .hl-text { font-size: 13px; line-height: 1.6; }
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: var(--naranja-dim); border-radius: 10px; font-size: 12px; color: var(--naranja); line-height: 1.5; margin-top: 20px; }
+  .note-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  .note-turquesa { background: var(--turquesa-dim); color: var(--turquesa); }
+
+  /* Scenario cards */
+  .scenario-card { border-radius: 16px; padding: 28px; position: relative; }
+  .scenario-card.recommended { border: 2px solid var(--turquesa); }
+
+  /* Timeline */
+  .timeline-item { display: flex; gap: 20px; margin-bottom: 24px; }
+  .timeline-dot { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .timeline-content h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .timeline-content p { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+  /* Advantage list */
+  .adv-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+  .adv-num { width: 36px; height: 36px; border-radius: 10px; background: var(--turquesa-dim); color: var(--turquesa); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .adv-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .adv-text p { font-size: 13px; color: var(--text-dim); line-height: 1.4; }
+
+  /* Risk table */
+  .risk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid var(--card-border); padding: 14px 0; }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-label { font-size: 13px; font-weight: 600; color: var(--rojo); padding-right: 20px; }
+  .risk-mitigation { font-size: 13px; color: var(--verde); }
+
+  /* Team card */
+  .team-card { text-align: center; padding: 28px 20px; }
+  .team-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--turquesa-dim); color: var(--turquesa); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; margin: 0 auto 12px; }
+  .team-card h4 { font-size: 15px; font-weight: 700; }
+  .team-card .role { font-size: 12px; color: var(--turquesa); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .team-card .detail { font-size: 12px; color: var(--text-dim); margin-top: 6px; line-height: 1.4; }
+
+  /* Big ask section */
+  .ask-section {
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(180deg, var(--turquesa-dim) 0%, transparent 100%);
+    border-radius: 24px;
+    margin-top: 20px;
+  }
+  .ask-amount { font-size: 72px; font-weight: 900; color: var(--turquesa); letter-spacing: -3px; }
+  .ask-label { font-size: 18px; color: var(--text-dim); margin-top: 8px; }
+
+  /* Donut chart via conic-gradient */
+  .donut-wrap { display: flex; align-items: center; gap: 32px; }
+  .donut {
+    width: 180px; height: 180px; border-radius: 50%; position: relative; flex-shrink: 0;
+  }
+  .donut-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 100px; height: 100px; background: var(--card); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--text-dim); text-align: center;
+  }
+  .legend { display: flex; flex-direction: column; gap: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Projection chart */
+  .proj-chart { display: flex; align-items: flex-end; gap: 8px; height: 220px; padding: 0 10px; }
+  .proj-bar { flex: 1; border-radius: 6px 6px 0 0; position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .proj-bar-inner { border-radius: 6px 6px 0 0; width: 100%; }
+  .proj-bar-label { font-size: 9px; font-weight: 600; color: var(--text-muted); text-align: center; margin-top: 6px; }
+  .proj-bar-value { font-size: 10px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+
+  /* Utility */
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-20 { margin-top: 20px; }
+  .mt-24 { margin-top: 24px; }
+  .mt-32 { margin-top: 32px; }
+  .mb-16 { margin-bottom: 16px; }
+  .text-center { text-align: center; }
+  .text-sm { font-size: 13px; }
+  .text-xs { font-size: 11px; }
+  .fw-700 { font-weight: 700; }
+  .d-flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .gap-16 { gap: 16px; }
+  .gap-20 { gap: 20px; }
+
+  /* Source badge */
+  .src { display: inline-block; padding: 2px 8px; background: rgba(127,211,194,0.1); border: 1px solid rgba(127,211,194,0.2); border-radius: 4px; font-size: 10px; color: var(--turquesa); font-weight: 600; letter-spacing: 0.5px; vertical-align: middle; margin-left: 4px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 60px 0 40px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-wrap { padding: 0 20px 60px; }
+    .kpi-row, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .cover h1 { font-size: 32px; }
+    .ask-amount { font-size: 48px; }
+    .donut-wrap { flex-direction: column; }
+    .bar-label { width: 90px; font-size: 11px; }
+    body::before { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ============ 1. PORTADA ============ -->
+  <div class="cover">
+    <img src="ziklo-logo-white.png" alt="Ziklo" class="logo-img lg">
+    <div class="subtitle">Holdings S.E.P.</div>
+    <div class="period" style="margin-top:20px;">
+      Panama City, Panam&aacute; &mdash; Fundada agosto 2025<br>
+      Abril 2026
+    </div>
+    <div class="badge-warn" style="margin-top:20px;">Documento Confidencial</div>
+  </div>
+
+  <!-- ============ 2. EL PROBLEMA ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">01 &mdash; El Problema</div>
+      <h2>Comprar productos de marca en Panam&aacute; es caro, lento o impredecible</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label c-rojo">Tiendas F&iacute;sicas</div>
+        <div class="card-value c-rojo" style="font-size:28px;">100%</div>
+        <div class="card-sub">Precio retail completo. Marcas internacionales con markup de 2-4x sobre costo en Panam&aacute;.</div>
+      </div>
+      <div class="card">
+        <div class="card-label c-naranja">Temu / Shein</div>
+        <div class="card-value c-naranja" style="font-size:28px;">15-30 d&iacute;as</div>
+        <div class="card-sub">Precios bajos, pero esperas semanas. Calidad incierta. Sin garant&iacute;a. Sin prueba antes de comprar.</div>
+      </div>
+      <div class="card">
+        <div class="card-label c-azul">Marketplace Local</div>
+        <div class="card-value c-azul" style="font-size:28px;">Fragmentado</div>
+        <div class="card-sub">Encuentra.com y redes sociales: sin est&aacute;ndares, sin confianza, sin log&iacute;stica profesional.</div>
+      </div>
+    </div>
+
+    <div class="highlight" style="background: var(--turquesa-dim); margin-top: 24px;">
+      <div class="hl-title c-turquesa">La oportunidad</div>
+      <div class="hl-text" style="color: var(--turquesa);">
+        El ecommerce en Panam&aacute; a&uacute;n est&aacute; en etapa temprana. No existe un jugador dominante en ecommerce de productos de marca a precios accesibles con entrega inmediata. Ziklo est&aacute; construyendo esa categor&iacute;a desde cero.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 3. LA SOLUCION ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">02 &mdash; La Soluci&oacute;n</div>
+      <h2>Ziklo: Productos de marca a precios accesibles con entrega el mismo d&iacute;a</h2>
+      <p>Comercializamos productos de marcas reconocidas &mdash; nuevos y seminuevos &mdash; a 50-80% menos que retail, con entrega en horas dentro de Ciudad de Panam&aacute;. Hoy operamos en moda, calzado, accesorios y tecnolog&iacute;a, con un modelo dise&ntilde;ado para escalar a nuevas categor&iacute;as: hogar, electr&oacute;nica, deportes, skincare, y eventualmente distribuci&oacute;n de marcas.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <div class="card-label c-turquesa">Categor&iacute;as actuales y en expansi&oacute;n</div>
+        <div style="margin-top: 8px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="src" style="font-size: 12px; padding: 4px 12px;">Ropa Mujer</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px;">Ropa Hombre</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px;">Calzado</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px;">Bolsos y Carteras</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px;">Accesorios</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px;">Tecnolog&iacute;a</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px; border-color: var(--naranja); color: var(--naranja);">Skincare &rarr;</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px; border-color: var(--naranja); color: var(--naranja);">Hogar &rarr;</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px; border-color: var(--naranja); color: var(--naranja);">Deportes &rarr;</span>
+            <span class="src" style="font-size: 12px; padding: 4px 12px; border-color: var(--naranja); color: var(--naranja);">Distribuci&oacute;n de marcas &rarr;</span>
+          </div>
+          <div class="card-sub mt-12">~1,500 piezas en inventario actual</div>
+          <div class="card-sub">Costo de inventario: $8,433 | Valor retail estimado: ~$34,500</div>
+        </div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label c-turquesa">Diferenciadores Clave</div>
+        <div style="font-size: 14px; margin-top: 8px; line-height: 1.8;">
+          <div><strong style="color: var(--turquesa);">Entrega mismo d&iacute;a</strong> &mdash; nadie m&aacute;s lo hace en este segmento en Panam&aacute;</div>
+          <div><strong style="color: var(--turquesa);">50-80% descuento</strong> vs. retail tradicional</div>
+          <div><strong style="color: var(--turquesa);">Fotos reales</strong> &mdash; no stock ni IA</div>
+          <div><strong style="color: var(--turquesa);">Piezas &uacute;nicas</strong> &mdash; urgencia de compra natural</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 4. TRACCION ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">03 &mdash; Tracci&oacute;n</div>
+      <h2>7 meses de operaci&oacute;n, crecimiento real</h2>
+      <p>Desde el lanzamiento en noviembre 2025, hemos generado ventas reales con un equipo de 4 personas y presupuesto limitado.</p>
+    </div>
+
+    <!-- Revenue chart -->
+    <div class="card mb-16">
+      <div class="card-label">Ventas Mensuales (USD)</div>
+      <div style="margin-top: 16px;">
+        <div class="bar-row">
+          <div class="bar-label">Nov 2025</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 8.8%;">$180</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Dic 2025</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%;">$2,041</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Ene 2026</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 96%;">$1,962</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Feb 2026</div>
+          <div class="bar-track"><div class="bar-fill naranja" style="width: 33.7%;">$689</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Mar 2026</div>
+          <div class="bar-track"><div class="bar-fill verde" style="width: 92%;">$1,882</div></div>
+        </div>
+      </div>
+      <div class="card-sub mt-12">Total acumulado: $6,754 | Marzo refleja dep&oacute;sitos bancarios reales (Shopify solo registr&oacute; $409 por ventas v&iacute;a Yappy/borradores)</div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="label">Sesiones (Mar)</div>
+        <div class="value c-turquesa">6,671</div>
+        <div class="delta c-verde">92% m&oacute;vil</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Fuente #1</div>
+        <div class="value c-turquesa">72%</div>
+        <div class="delta" style="color: var(--text-dim);">Instagram</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Clientes Recurrentes</div>
+        <div class="value c-turquesa">25%</div>
+        <div class="delta" style="color: var(--text-dim);">Tasa de retorno</div>
+      </div>
+      <div class="kpi">
+        <div class="label">CAC por Sesi&oacute;n</div>
+        <div class="value c-verde">$0.077</div>
+        <div class="delta" style="color: var(--text-dim);">Muy eficiente</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="kpi">
+        <div class="label">Ticket Promedio</div>
+        <div class="value c-naranja">$17.75</div>
+        <div class="delta" style="color: var(--text-dim);">Datos Shopify</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Geograf&iacute;a</div>
+        <div class="value c-naranja">88%</div>
+        <div class="delta" style="color: var(--text-dim);">Ciudad de Panam&aacute;</div>
+      </div>
+    </div>
+
+    <!-- Social media metrics -->
+    <div class="card mt-20" style="border-color: rgba(127,211,194,0.3);">
+      <div class="card-label c-turquesa">Presencia Digital (Instagram @ziklo.store)</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px;">
+        <div style="text-align:center;padding:16px;background:var(--turquesa-dim);border-radius:12px;">
+          <div style="font-size:28px;font-weight:800;color:var(--turquesa);">5,867</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Seguidores</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(127,211,194,0.08);border-radius:12px;">
+          <div style="font-size:28px;font-weight:800;">153</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Publicaciones</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(127,211,194,0.08);border-radius:12px;">
+          <div style="font-size:28px;font-weight:800;">6 meses</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Desde primer post (25 sep 2025)</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(127,211,194,0.08);border-radius:12px;">
+          <div style="font-size:28px;font-weight:800;">4,900</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Sesiones mensuales desde IG</div>
+        </div>
+      </div>
+      <div class="card-sub mt-12">Crecimiento org&aacute;nico: ~978 seguidores/mes promedio. Instagram genera el 72% de todo el tr&aacute;fico web.</div>
+    </div>
+
+    <div class="note mt-20">
+      <span class="note-icon">!</span>
+      <span><strong>Nota sobre tracking:</strong> Existe un gap entre ventas reales y lo que Shopify registra. Muchas ventas se procesan v&iacute;a Yappy (pago m&oacute;vil) y &oacute;rdenes borrador. Centralizar todo en Shopify es prioridad post-inversi&oacute;n.</span>
+    </div>
+  </div>
+
+  <!-- ============ 5. MODELO DE NEGOCIO ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">04 &mdash; Modelo de Negocio</div>
+      <h2>Margen sobre inventario + red de revendedores</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label c-turquesa">Canal Directo (D2C)</div>
+        <div style="font-size: 14px; margin-top: 10px; line-height: 1.7; color: var(--text-dim);">
+          <div>1. Adquirimos inventario de marca a precios de liquidaci&oacute;n</div>
+          <div>2. Fotografiamos y publicamos en Shopify + Instagram</div>
+          <div>3. Vendemos a 2-4x nuestro costo (50-80% bajo retail)</div>
+          <div>4. Entregamos el mismo d&iacute;a en Ciudad de Panam&aacute;</div>
+        </div>
+        <div class="highlight" style="background: var(--turquesa-dim);">
+          <div class="hl-text" style="color: var(--turquesa); font-weight: 600;">
+            Margen bruto estimado: 50-75% sobre costo de inventario
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label c-naranja">Canal Revendedores</div>
+        <div style="font-size: 14px; margin-top: 10px; line-height: 1.7; color: var(--text-dim);">
+          <div>1. Revendedores reciben inventario en consignaci&oacute;n</div>
+          <div>2. Venden a sus propias redes de contactos</div>
+          <div>3. Nos transfieren el precio base; retienen su margen</div>
+          <div>4. Cero riesgo de inventario para el revendedor</div>
+        </div>
+        <div class="highlight" style="background: var(--naranja-dim);">
+          <div class="hl-text" style="color: var(--naranja); font-weight: 600;">
+            Red escalable sin costo fijo adicional de marketing
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 6. MERCADO ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">05 &mdash; Mercado</div>
+      <h2>El ecommerce en Panam&aacute; est&aacute; en etapa temprana</h2>
+      <p>Panam&aacute; tiene 4.4M de habitantes, alta penetraci&oacute;n de smartphones y una clase media creciente, pero el comercio electr&oacute;nico local apenas est&aacute; despegando.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card text-center">
+        <div class="card-label">TAM</div>
+        <div class="card-value c-turquesa">$800M</div>
+        <div class="card-sub">Mercado total de retail en Panam&aacute; (moda, accesorios, electr&oacute;nica, hogar)</div>
+      </div>
+      <div class="card text-center">
+        <div class="card-label">SAM</div>
+        <div class="card-value c-naranja">$120M</div>
+        <div class="card-sub">Segmento de productos de marca a precio accesible, online, en Ciudad de Panam&aacute; y &aacute;reas urbanas</div>
+      </div>
+      <div class="card text-center">
+        <div class="card-label">SOM</div>
+        <div class="card-value c-verde">$5M</div>
+        <div class="card-sub">Meta a 3 a&ntilde;os: capturar ~4% del segmento ecommerce</div>
+      </div>
+    </div>
+
+    <div class="note note-turquesa mt-20">
+      <span class="note-icon">i</span>
+      <span>Estimaciones basadas en datos del INEC Panam&aacute;, reportes de ecommerce de Am&eacute;rica Latina (EBANX, Statista) y an&aacute;lisis propios. El ecommerce en Panam&aacute; crece ~25% anual.</span>
+    </div>
+  </div>
+
+  <!-- ============ 7. CAP TABLE ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">06 &mdash; Cap Table Actual</div>
+      <h2>Estructura accionaria actual</h2>
+      <p>Equity proporcional a la inversi&oacute;n de capital de cada fundador. Total invertido: $22,327.</p>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Fundador</th>
+            <th>Rol</th>
+            <th>Inversi&oacute;n</th>
+            <th>Participaci&oacute;n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: 600;">Juan David Vald&eacute;s</td>
+            <td style="color: var(--naranja);">CEO y Cofundador</td>
+            <td style="color: var(--turquesa); font-weight: 700;">$8,000</td>
+            <td style="font-weight: 700;">44.44%</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Miguel Vald&eacute;s</td>
+            <td style="color: var(--text-dim);">Inversionista principal</td>
+            <td style="color: var(--turquesa); font-weight: 700;">$4,000</td>
+            <td style="font-weight: 700;">22.22%</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Stella Lauri</td>
+            <td style="color: var(--text-dim);">Cofundadora</td>
+            <td style="color: var(--turquesa); font-weight: 700;">$4,000</td>
+            <td style="font-weight: 700;">22.22%</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Gianpaolo Lauri</td>
+            <td style="color: var(--text-dim);">Cofundador</td>
+            <td style="color: var(--turquesa); font-weight: 700;">$2,000</td>
+            <td style="font-weight: 700;">11.11%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Donut chart -->
+      <div class="donut-wrap mt-24" style="justify-content: center;">
+        <div class="donut" style="background: conic-gradient(var(--naranja) 0deg 160deg, var(--turquesa) 160deg 240deg, var(--azul) 240deg 320deg, var(--morado) 320deg 360deg);">
+          <div class="donut-center">$18,000<br><span style="font-size: 10px;">capital total</span></div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background: var(--naranja);"></div> Juan David Vald&eacute;s &mdash; 44.44%</div>
+          <div class="legend-item"><div class="legend-dot" style="background: var(--turquesa);"></div> Miguel Vald&eacute;s &mdash; 22.22%</div>
+          <div class="legend-item"><div class="legend-dot" style="background: var(--azul);"></div> Stella Lauri &mdash; 22.22%</div>
+          <div class="legend-item"><div class="legend-dot" style="background: var(--morado);"></div> Gianpaolo Lauri &mdash; 11.11%</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 8. USO DE FONDOS ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">07 &mdash; Uso de Fondos</div>
+      <h2>$60,000 para escalar lo que ya funciona</h2>
+      <p>Cada d&oacute;lar de esta ronda tiene un destino claro y medible.</p>
+    </div>
+
+    <div class="card">
+      <div style="margin-top: 4px;">
+        <div class="bar-row">
+          <div class="bar-label">Inventario</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%;">$20,000 &mdash; 35%</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Marketing &amp; Ads</div>
+          <div class="bar-track"><div class="bar-fill naranja" style="width: 75%;">$15,000 &mdash; 25%</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Tecnolog&iacute;a</div>
+          <div class="bar-track"><div class="bar-fill azul" style="width: 40%;">$8,000 &mdash; 13%</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Operaciones</div>
+          <div class="bar-track"><div class="bar-fill verde" style="width: 35%;">$7,000 &mdash; 12%</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Working Capital</div>
+          <div class="bar-track"><div class="bar-fill morado" style="width: 25%;">$5,000 &mdash; 8%</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Equipo</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 25%; background: linear-gradient(90deg, #f472b6, rgba(244,114,182,0.6));">$5,000 &mdash; 8%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-20">
+      <div class="card">
+        <div class="card-label c-turquesa">Inventario &mdash; $20K</div>
+        <div class="card-sub mt-12">Duplicar el cat&aacute;logo de ~1,500 a ~3,000+ piezas. M&aacute;s categor&iacute;as, mejores marcas, mayor rotaci&oacute;n.</div>
+      </div>
+      <div class="card">
+        <div class="card-label c-naranja">Marketing &mdash; $15K</div>
+        <div class="card-sub mt-12">Escalar Meta Ads a $1,500/mes. Probar Google Ads. Influencer marketing local. Contenido profesional.</div>
+      </div>
+      <div class="card">
+        <div class="card-label c-azul">Tecnolog&iacute;a &mdash; $8K</div>
+        <div class="card-sub mt-12">Mejoras en Shopify basadas en focus groups. Mejor UX m&oacute;vil. Integraci&oacute;n de pagos Yappy. Automatizaciones.</div>
+      </div>
+      <div class="card">
+        <div class="card-label c-verde">Operaciones &mdash; $7K</div>
+        <div class="card-sub mt-12">Packaging profesional. Estudio fotogr&aacute;fico b&aacute;sico. Optimizar log&iacute;stica de entrega same-day.</div>
+      </div>
+      <div class="card">
+        <div class="card-label c-morado">Working Capital &mdash; $5K</div>
+        <div class="card-sub mt-12">Buffer de 2 meses de runway. Protecci&oacute;n contra fluctuaciones estacionales.</div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="color: #f472b6;">Equipo &mdash; $5K</div>
+        <div class="card-sub mt-12">Creador de contenido part-time, soporte al cliente y fortalecimiento del equipo operativo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 9. ESCENARIOS DE VALORACION ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">08 &mdash; Valoraci&oacute;n</div>
+      <h2>Valoraci&oacute;n y participaci&oacute;n</h2>
+    </div>
+
+    <div style="max-width:500px;margin:0 auto;">
+      <div class="card" style="border: 2px solid var(--turquesa); background: rgba(127,211,194,0.04); padding:32px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div>
+            <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 4px;">Valoraci&oacute;n pre-money</div>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: -1px; color: var(--turquesa);">$180,000</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 4px;">Valoraci&oacute;n post-money</div>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: -1px; color: var(--turquesa);">$240,000</div>
+          </div>
+        </div>
+        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(127,211,194,0.3); display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div>
+            <div style="font-size: 12px; color: var(--text-dim);">Inversi&oacute;n</div>
+            <div style="font-size: 28px; font-weight: 800;">$60,000</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--text-dim);">Participaci&oacute;n ofrecida</div>
+            <div style="font-size: 28px; font-weight: 800; color: var(--turquesa);">25%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-24" style="border-color: rgba(127,211,194,0.3);">
+      <div class="card-label c-turquesa">Factores de valoraci&oacute;n</div>
+      <div style="font-size: 14px; line-height: 1.8; margin-top: 12px; color: var(--text-dim);">
+        <div><strong style="color: var(--text);">Activos tangibles:</strong> $8,433 en inventario a costo con valor retail estimado de ~$34,500. $18,000 de capital aportado por los 4 socios fundadores.</div>
+        <div><strong style="color: var(--text);">Tracci&oacute;n probada:</strong> Ventas acumuladas en 5 meses de operaci&oacute;n, con 25% de clientes recurrentes.</div>
+        <div><strong style="color: var(--text);">Diferenciador operativo:</strong> Same-day delivery en productos de marca accesibles &mdash; ventaja que toma tiempo y operaciones replicar.</div>
+        <div><strong style="color: var(--text);">Mercado naciente:</strong> El ecommerce paname&ntilde;o crece ~25% anual. Posici&oacute;n de first mover con valor estrat&eacute;gico real.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 10. PROYECCIONES ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">09 &mdash; Proyecciones</div>
+      <h2>12 meses post-inversi&oacute;n</h2>
+      <p>Proyecciones realistas asumiendo la inyecci&oacute;n de $60,000 y ejecuci&oacute;n del plan.</p>
+    </div>
+
+    <!-- Phase breakdown -->
+    <div class="grid-3 mb-16">
+      <div class="card" style="border-top: 3px solid var(--naranja);">
+        <div class="card-label c-naranja">Fase 1: Mes 1-3</div>
+        <div class="card-value c-naranja" style="font-size: 24px; margin-top: 8px;">$4K-6K/mes</div>
+        <div class="card-sub mt-12">Corregir tracking. Escalar ads a $1,500/mes. Mejorar p&aacute;ginas de producto seg&uacute;n focus groups. Duplicar inventario.</div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--turquesa);">
+        <div class="card-label c-turquesa">Fase 2: Mes 4-6</div>
+        <div class="card-value c-turquesa" style="font-size: 24px; margin-top: 8px;">$8K-12K/mes</div>
+        <div class="card-sub mt-12">Activar red de revendedores. Expandir inventario con nuevas categor&iacute;as. Optimizar funnel de conversi&oacute;n.</div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--verde);">
+        <div class="card-label c-verde">Fase 3: Mes 7-12</div>
+        <div class="card-value c-verde" style="font-size: 24px; margin-top: 8px;">$15K-25K/mes</div>
+        <div class="card-sub mt-12">M&uacute;ltiples revendedores activos. Funnel optimizado. Posible pop-up f&iacute;sico. Brand awareness en Panam&aacute;.</div>
+      </div>
+    </div>
+
+    <!-- Projection chart -->
+    <div class="card">
+      <div class="card-label">Proyecci&oacute;n de Ingresos Mensuales (USD) &mdash; Escenario Base</div>
+      <div class="proj-chart mt-16">
+        <div class="proj-bar">
+          <div class="proj-bar-value c-naranja">$4K</div>
+          <div class="proj-bar-inner" style="height: 36px; background: var(--naranja);"></div>
+          <div class="proj-bar-label">M1</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-naranja">$5K</div>
+          <div class="proj-bar-inner" style="height: 45px; background: var(--naranja);"></div>
+          <div class="proj-bar-label">M2</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-naranja">$6K</div>
+          <div class="proj-bar-inner" style="height: 54px; background: var(--naranja);"></div>
+          <div class="proj-bar-label">M3</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-turquesa">$8K</div>
+          <div class="proj-bar-inner" style="height: 72px; background: var(--turquesa);"></div>
+          <div class="proj-bar-label">M4</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-turquesa">$10K</div>
+          <div class="proj-bar-inner" style="height: 90px; background: var(--turquesa);"></div>
+          <div class="proj-bar-label">M5</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-turquesa">$12K</div>
+          <div class="proj-bar-inner" style="height: 108px; background: var(--turquesa);"></div>
+          <div class="proj-bar-label">M6</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-verde">$15K</div>
+          <div class="proj-bar-inner" style="height: 135px; background: var(--verde);"></div>
+          <div class="proj-bar-label">M7</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-verde">$17K</div>
+          <div class="proj-bar-inner" style="height: 153px; background: var(--verde);"></div>
+          <div class="proj-bar-label">M8</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-verde">$19K</div>
+          <div class="proj-bar-inner" style="height: 171px; background: var(--verde);"></div>
+          <div class="proj-bar-label">M9</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-verde">$21K</div>
+          <div class="proj-bar-inner" style="height: 189px; background: var(--verde);"></div>
+          <div class="proj-bar-label">M10</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-verde">$23K</div>
+          <div class="proj-bar-inner" style="height: 200px; background: var(--verde);"></div>
+          <div class="proj-bar-label">M11</div>
+        </div>
+        <div class="proj-bar">
+          <div class="proj-bar-value c-verde">$25K</div>
+          <div class="proj-bar-inner" style="height: 220px; background: var(--verde);"></div>
+          <div class="proj-bar-label">M12</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-20">
+      <div class="card text-center">
+        <div class="card-label">Ingreso A&ntilde;o 1 (Meta)</div>
+        <div class="card-value c-turquesa">$120K-$180K</div>
+        <div class="card-sub">Escenario base: ~$165,000</div>
+      </div>
+      <div class="card text-center">
+        <div class="card-label">Breakeven Mensual Estimado</div>
+        <div class="card-value c-verde">Mes 3-4</div>
+        <div class="card-sub">Con burn de $2,500/mes y ventas de $6K+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 11. VISION ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">10 &mdash; Visi&oacute;n</div>
+      <h2>De ecommerce local a plataforma regional</h2>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--turquesa-dim); color: var(--turquesa);">1</div>
+      <div class="timeline-content">
+        <h4 style="color: var(--turquesa);">Fase 1: Ahora &mdash; Liderar el ecommerce en Panam&aacute;</h4>
+        <p>Consolidar la marca Ziklo como referente de productos de marca a precios accesibles con entrega r&aacute;pida. Dominar Ciudad de Panam&aacute;, ampliar categor&iacute;as (hogar, electr&oacute;nica, deportes, skincare), construir base de clientes leales y perfeccionar operaciones. Explorar distribuci&oacute;n de marcas.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--naranja-dim); color: var(--naranja);">2</div>
+      <div class="timeline-content">
+        <h4 style="color: var(--naranja);">Fase 2: A&ntilde;o 2-3 &mdash; Expansi&oacute;n regional</h4>
+        <p>Replicar el modelo en Costa Rica y Colombia. Establecer alianzas con proveedores regionales. Crecer la red de revendedores a nivel centroamericano.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--verde-dim); color: var(--verde);">3</div>
+      <div class="timeline-content">
+        <h4 style="color: var(--verde);">Fase 3: A&ntilde;o 3-5 &mdash; Marketplace multi-vendor + f&iacute;sico</h4>
+        <p>Abrir la plataforma a vendedores externos (modelo marketplace). Pop-up stores y posibles ubicaciones f&iacute;sicas permanentes. M&uacute;ltiples categor&iacute;as y verticales.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--azul-dim); color: var(--azul);">&#9734;</div>
+      <div class="timeline-content">
+        <h4 style="color: var(--azul);">Largo plazo &mdash; Plataforma ecommerce para Latinoam&eacute;rica</h4>
+        <p>Convertirnos en la plataforma de referencia para productos de marca accesibles en Am&eacute;rica Latina. Infraestructura tecnol&oacute;gica propia. Camino a IPO.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 12. VENTAJAS COMPETITIVAS ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">11 &mdash; Ventajas Competitivas</div>
+      <h2>7 razones por las que Ziklo gana</h2>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="adv-item">
+          <div class="adv-num">1</div>
+          <div class="adv-text">
+            <h4>Entrega el mismo d&iacute;a</h4>
+            <p>Nadie m&aacute;s ofrece same-day delivery para productos de marca accesibles en Panam&aacute;. Es nuestro moat operacional m&aacute;s fuerte.</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-num">2</div>
+          <div class="adv-text">
+            <h4>50-80% bajo retail</h4>
+            <p>Precios reales de descuento en art&iacute;culos de marca aut&eacute;nticos, no imitaciones baratas.</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-num">3</div>
+          <div class="adv-text">
+            <h4>Fotograf&iacute;a real</h4>
+            <p>Cada pieza tiene fotos reales, no im&aacute;genes de stock ni renders de IA. Confianza y transparencia.</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-num">4</div>
+          <div class="adv-text">
+            <h4>Instagram como motor de ventas</h4>
+            <p>4,900+ sesiones mensuales desde Instagram. Canal org&aacute;nico fuerte con engagement real.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="adv-item">
+          <div class="adv-num">5</div>
+          <div class="adv-text">
+            <h4>Inventario &uacute;nico</h4>
+            <p>Cada pieza es &uacute;nica. Esto crea urgencia natural de compra &mdash; si no lo compras, se va.</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-num">6</div>
+          <div class="adv-text">
+            <h4>CAC ultra bajo</h4>
+            <p>$0.077 por sesi&oacute;n. Eficiencia publicitaria excepcional que permite escalar con margen.</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-num">7</div>
+          <div class="adv-text">
+            <h4>Validado por focus groups</h4>
+            <p>Clientes reales confirmaron: aman los precios, la variedad, los colores del sitio y la experiencia de compra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 13. RIESGOS ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">12 &mdash; Riesgos y Mitigaci&oacute;n</div>
+      <h2>Somos honestos sobre los desaf&iacute;os</h2>
+      <p>Todo startup tiene riesgos. Los identificamos temprano y tenemos plan para cada uno.</p>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th style="color: var(--rojo);">Riesgo</th>
+            <th style="color: var(--verde);">Mitigaci&oacute;n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color: var(--rojo); font-weight: 500;">Dependencia de proveedores de inventario</td>
+            <td style="color: var(--verde);">Diversificar fuentes: m&uacute;ltiples proveedores, importaciones directas, alianzas con marcas locales</td>
+          </tr>
+          <tr>
+            <td style="color: var(--rojo); font-weight: 500;">Tasa de conversi&oacute;n baja (0.14% en Shopify)</td>
+            <td style="color: var(--verde);">Implementando recomendaciones de focus groups: mejor UX m&oacute;vil, filtros, tallas claras, reviews</td>
+          </tr>
+          <tr>
+            <td style="color: var(--rojo); font-weight: 500;">Gap en tracking de ventas</td>
+            <td style="color: var(--verde);">Centralizar 100% de ventas en Shopify; integrar Yappy y eliminar &oacute;rdenes borrador manuales</td>
+          </tr>
+          <tr>
+            <td style="color: var(--rojo); font-weight: 500;">Equipo peque&ntilde;o (4 personas)</td>
+            <td style="color: var(--verde);">La inversi&oacute;n permite contratar contenido y servicio al cliente; CEO se enfoca en estrategia</td>
+          </tr>
+          <tr>
+            <td style="color: var(--rojo); font-weight: 500;">Competencia de Temu/Shein</td>
+            <td style="color: var(--verde);">Diferenciaci&oacute;n clara: entrega inmediata, productos reales con fotos, piezas &uacute;nicas, soporte local</td>
+          </tr>
+          <tr>
+            <td style="color: var(--rojo); font-weight: 500;">Estacionalidad en ventas</td>
+            <td style="color: var(--verde);">Buffer de working capital + diversificaci&oacute;n de categor&iacute;as (tecnolog&iacute;a no es estacional)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ 14. EQUIPO ============ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">13 &mdash; Equipo</div>
+      <h2>4 fundadores comprometidos</h2>
+    </div>
+
+    <div class="grid-4">
+      <div class="card team-card" style="border-color: rgba(245,158,11,0.4);">
+        <div class="team-avatar" style="background: rgba(245,158,11,0.15); color: var(--naranja);">JV</div>
+        <h4>Juan David Vald&eacute;s</h4>
+        <div class="role" style="color: var(--naranja);">CEO y Cofundador</div>
+        <div class="detail">Lidera todas las operaciones: marketing digital, Meta Ads, tecnolog&iacute;a, ecommerce, log&iacute;stica, relaciones con proveedores y la visi&oacute;n estrat&eacute;gica del producto.</div>
+      </div>
+      <div class="card team-card">
+        <div class="team-avatar">SL</div>
+        <h4>Stella Lauri</h4>
+        <div class="role">Cofundadora</div>
+        <div class="detail">Curadur&iacute;a de inventario, selecci&oacute;n de producto y control de calidad. Apoyo en investigaci&oacute;n de mercado y focus groups.</div>
+      </div>
+      <div class="card team-card">
+        <div class="team-avatar">MV</div>
+        <h4>Miguel Vald&eacute;s</h4>
+        <div class="role">Inversionista Principal</div>
+        <div class="detail">Mayor contribuci&oacute;n de capital ($19.5K). Respaldo financiero y visi&oacute;n estrat&eacute;gica.</div>
+      </div>
+      <div class="card team-card">
+        <div class="team-avatar">GL</div>
+        <h4>Gianpaolo Lauri</h4>
+        <div class="role">Cofundador</div>
+        <div class="detail">Apoyo estrat&eacute;gico e implementaci&oacute;n de herramientas empresariales, KPIs, an&aacute;lisis de datos y optimizaci&oacute;n de procesos internos.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 15. EL ASK ============ -->
+  <div class="section" style="border-bottom: none;">
+    <div class="section-header">
+      <div class="tag">14 &mdash; Resumen</div>
+      <h2>Pr&oacute;ximos pasos</h2>
+    </div>
+
+    <div class="ask-section">
+      <div class="ask-amount">$60,000</div>
+
+      <div style="margin-top: 40px; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+        <div>
+          <div style="font-size: 28px; font-weight: 800; color: var(--turquesa);">$250K</div>
+          <div style="font-size: 12px; color: var(--text-dim);">Valoraci&oacute;n pre-money</div>
+        </div>
+        <div>
+          <div style="font-size: 28px; font-weight: 800; color: var(--turquesa);">25%</div>
+          <div style="font-size: 12px; color: var(--text-dim);">Participaci&oacute;n disponible</div>
+        </div>
+        <div>
+          <div style="font-size: 28px; font-weight: 800; color: var(--turquesa);">$165K</div>
+          <div style="font-size: 12px; color: var(--text-dim);">Proyecci&oacute;n ingresos A&ntilde;o 1</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px; max-width: 650px; margin-left: auto; margin-right: auto;">
+        <div style="font-size: 15px; color: var(--text-dim); line-height: 1.7;">
+          Ziklo ya opera, ya genera ingresos y ya tiene tracci&oacute;n con clientes reales en Panam&aacute;. Esta inversi&oacute;n permitir&iacute;a escalar el inventario, fortalecer el equipo, ampliar las categor&iacute;as de producto y consolidar la operaci&oacute;n para un crecimiento sostenido.
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <div style="font-size: 14px; color: var(--text-dim);">Contacto</div>
+      <div style="font-size: 18px; font-weight: 600; margin-top: 4px;">Juan David Vald&eacute;s &mdash; CEO y Cofundador</div>
+      <div style="font-size: 14px; color: var(--turquesa); margin-top: 4px;">juandavidvaldes@ziklo.store</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <img src="ziklo-logo-white.png" alt="Ziklo" class="logo-img sm" style="margin-bottom: 12px; opacity: 0.4;"><br>
+    ZIKLO Holdings S.E.P. &mdash; Panama City, Panam&aacute;<br>
+    Este documento es confidencial y est&aacute; destinado &uacute;nicamente al receptor. No distribuir sin autorizaci&oacute;n.<br>
+    <span style="color: var(--text-muted); font-size: 11px; margin-top: 8px; display: inline-block;">Abril 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>
